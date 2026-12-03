@@ -1,0 +1,4 @@
+/* Tablet */
+@media (width < 1200px){.hero__inner{grid-template-columns:1fr}.hero__image{max-width:40rem}.records,.gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bio__text{grid-template-columns:1fr}.header__inner{flex-wrap:wrap}.header__nav{width:100%;flex-wrap:wrap;padding-bottom:.5rem}.header--enhanced .header__nav:not(.header__nav--open){display:none}.header--enhanced .header__toggle{display:block!important}}
+/* Mobile */
+@media (width < 768px){.wrap{width:calc(100% - 2rem)}.section{padding-block:2rem}.hero__inner{gap:1rem}.records,.gallery__grid,.form{grid-template-columns:1fr}.header__nav,.links__list{flex-direction:column;align-items:flex-start}.hero__image{box-shadow:-5px 5px 0 var(--cyan)}}
