@@ -40,3 +40,29 @@ dialog.addEventListener('keydown', event => {
   }
 });
 dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
+
+// Add the real Formspree endpoint to the form's action attribute in index.html.
+const form = document.querySelector('.form');
+const submit = form.querySelector('button[type="submit"]');
+const status = document.querySelector('#form-status');
+const endpoint = form.getAttribute('action') || '';
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint)) return;
+  for (const field of form.querySelectorAll('[required]')) field.value = field.value.trim();
+  if (!form.reportValidity()) return;
+  submit.disabled = true;
+  status.textContent = 'Отправляем сообщение…';
+  try {
+    const response = await fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
+    if (!response.ok) throw new Error('Formspree rejected the request');
+    form.reset();
+    status.textContent = 'Сообщение отправлено.';
+  } catch {
+    status.textContent = 'Не удалось отправить сообщение. Проверьте подключение и попробуйте снова.';
+  } finally { submit.disabled = false; }
+});
+if (/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint)) {
+  submit.disabled = false;
+  status.textContent = 'При отправке данные формы обрабатываются сервисом Formspree.';
+}
