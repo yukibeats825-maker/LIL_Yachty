@@ -10,7 +10,7 @@ header.classList.add('header--enhanced');
 toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
 header.addEventListener('keydown', event => { if (event.key === 'Escape') { setMenu(false); if (toggle.offsetWidth) toggle.focus(); } });
-matchMedia('(width < 1200px)').addEventListener('change', () => setMenu(false));
+matchMedia('(width < 768px)').addEventListener('change', () => setMenu(false));
 
 // Gallery: native modal, arrow keys and cyclic navigation.
 const photos = [...document.querySelectorAll('.gallery__photo')];
@@ -41,28 +41,37 @@ dialog.addEventListener('keydown', event => {
 });
 dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
 
-// Add the real Formspree endpoint to the form's action attribute in index.html.
+// Form states are available even before Formspree is configured.
 const form = document.querySelector('.form');
 const submit = form.querySelector('button[type="submit"]');
-const status = document.querySelector('#form-status');
+const feedback = document.querySelector('#form-status');
+const fields = [...form.querySelectorAll('[required]')];
 const endpoint = form.getAttribute('action') || '';
+const configured = /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint);
+function validate(field) {
+  const message = !field.value.trim() ? 'Заполните поле.' : !field.validity.valid ? 'Введите корректный адрес почты.' : '';
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  document.getElementById(field.getAttribute('aria-describedby')).textContent = message || 'Обязательное поле';
+  return !message;
+}
+fields.forEach(field => {
+  field.addEventListener('blur', () => { if (field.value || field.hasAttribute('aria-invalid')) validate(field); });
+  field.addEventListener('input', () => { if (field.hasAttribute('aria-invalid')) validate(field); });
+});
+if (configured) feedback.textContent = 'При отправке данные формы обрабатываются сервисом Formspree.';
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint)) return;
-  for (const field of form.querySelectorAll('[required]')) field.value = field.value.trim();
-  if (!form.reportValidity()) return;
+  const invalid = fields.filter(field => !validate(field));
+  if (invalid.length) { feedback.textContent = 'Проверьте выделенные поля.'; invalid[0].focus(); return; }
+  if (!configured) { feedback.textContent = 'Поля заполнены верно. Сообщение не отправлено: Formspree ещё не настроен.'; return; }
   submit.disabled = true;
-  status.textContent = 'Отправляем сообщение…';
+  feedback.textContent = 'Отправляем сообщение…';
   try {
     const response = await fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
     if (!response.ok) throw new Error('Formspree rejected the request');
     form.reset();
-    status.textContent = 'Сообщение отправлено.';
-  } catch {
-    status.textContent = 'Не удалось отправить сообщение. Проверьте подключение и попробуйте снова.';
-  } finally { submit.disabled = false; }
+    feedback.textContent = 'Сообщение отправлено.';
+  } catch { feedback.textContent = 'Не удалось отправить сообщение. Попробуйте снова.'; }
+  finally { submit.disabled = false; }
 });
-if (/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint)) {
-  submit.disabled = false;
-  status.textContent = 'При отправке данные формы обрабатываются сервисом Formspree.';
-}
