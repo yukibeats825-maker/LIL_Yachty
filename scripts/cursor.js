@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  // Не включаем на тач-устройствах
+  // Отключаем кастомный курсор на тач-устройствах (планшеты, телефоны)
   if (matchMedia('(pointer: coarse)').matches) return;
 
   const cursor = document.querySelector('.cursor');

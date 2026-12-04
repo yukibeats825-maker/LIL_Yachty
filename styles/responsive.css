@@ -1,4 +1,286 @@
-/* Tablet */
-@media (width < 1200px){.hero__inner,.bio__lead,.story__text,.contact,.music__text,.form{grid-template-columns:1fr}.hero__frame{width:98%;margin-inline:auto}.records,.gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding-block:2.75rem}}
-/* Mobile */
-@media (width < 768px){.wrap{width:calc(100% - 2rem)}.section{padding-block:2rem}.hero__inner{gap:1.25rem;padding-block:1.75rem}.hero .button,.form .button{width:100%;text-align:left}.records,.bio__tags{grid-template-columns:1fr}.facts{columns:1}.gallery__grid{grid-auto-flow:column;grid-auto-columns:82%;grid-template-columns:none;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory}.gallery__photo{scroll-snap-align:start}.gallery__hint{display:block;color:var(--cyan);font-size:.8rem;margin-top:.5rem}.links__list{display:grid}.links__list .button--dark{width:100%}.header__inner{flex-wrap:wrap}.header__nav{width:100%;flex-direction:column;align-items:stretch;gap:0}.header__nav a{padding:.75rem 0;border-top:1px solid #39343e}.header--enhanced .header__nav:not(.header__nav--open){display:none}.header--enhanced .header__toggle{display:block!important}.footer__inner{flex-direction:column}.lightbox__image{height:57vh}}
+/* ================= БАЗОВАЯ АДАПТИВНОСТЬ (до 1200px) ================= */
+@media (max-width: 1200px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .hero__frame {
+    margin: 0 auto;
+    justify-self: center;
+  }
+}
+
+/* ================= ПЛАНШЕТЫ (768px – 1024px) ================= */
+@media (max-width: 1024px) {
+  .wrap {
+    padding: 0 1.5rem;
+  }
+  
+  .header__nav {
+    display: none !important;
+  }
+  .header__toggle {
+    display: block !important;
+  }
+
+  .hero {
+    padding: 4rem 0;
+  }
+  .hero h1 {
+    font-size: 4rem;
+  }
+  .hero__frame {
+    max-width: 26rem;
+  }
+
+  .records {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .links__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .lab__track {
+    grid-template-columns: 120px 1fr !important;
+    text-align: left;
+  }
+  .lab__track .lab__secret-trigger,
+  .lab__secret-trigger {
+    width: 120px !important;
+    max-width: 120px !important;
+  }
+}
+
+/* ================= МОБИЛЬНЫЕ (320px – 767px) ================= */
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  .wrap {
+    padding: 0 1.25rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .header__inner {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  h2 { font-size: 1.8rem; }
+  .eyebrow { font-size: 0.8rem; }
+
+  .hero { padding: 2rem 0; }
+  .hero h1 { font-size: 3rem; }
+  .hero__summary { font-size: 1rem; }
+  .hero__frame {
+    max-width: 100%;
+    width: 100%;
+    transform: none;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  }
+  .hero .button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .records,
+  .gallery__grid,
+  .links__list,
+  .bio__lead,
+  .story__text,
+  .facts ul,
+  .music__text,
+  .bio__tags {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .record { margin-bottom: 1rem; width: 100%; }
+
+  .links__list .button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lab__track {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    justify-items: center;
+  }
+  .lab__track .lab__secret-trigger,
+  .lab__secret-trigger {
+    width: 140px !important;
+    max-width: 140px !important;
+    margin-bottom: 1rem;
+  }
+  .lab__quiz label { display: flex; margin-right: 0; }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .form input, .form textarea { width: 100%; }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  img, audio, .player, .record, .gallery__photo {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+/* ================= УЗКИЕ ЭКРАНЫ (<= 480px) ================= */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 2.5rem; }
+  .player__toggle { width: 36px; height: 36px; }
+  .player__meta { font-size: 0.65rem; }
+  .lab__track .lab__secret-trigger,
+  .lab__secret-trigger {
+    width: 100px !important;
+    max-width: 100px !important;
+  }
+}
+
+/* ================= ВЫРАВНИВАНИЕ МОБИЛЬНОГО МЕНЮ ================= */
+@media (max-width: 1024px) {
+  .header__nav--open {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    background: #111;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    /* Уменьшили верхний отступ, чтобы освободить место */
+    padding: 5rem 1.5rem 2rem; 
+    z-index: 10000;
+    overflow-y: auto; /* Разрешаем скролл, если экран очень маленький */
+  }
+  
+  .header__nav--open::before {
+    content: "Закрыть ×";
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: var(--cyan);
+    font-size: 0.9rem; /* Чуть меньше шрифт кнопки */
+    font-weight: 700;
+    border: 2px solid var(--cyan);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 10001;
+  }
+
+  .header__nav-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem; /* Уменьшили отступ */
+    text-align: left;
+  }
+
+  .header__nav--open a {
+    font-size: 1.1rem; /* Уменьшили шрифт ссылок (было 1.5rem) */
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 1rem 0; /* Уменьшили внутренний отступ (было 1.5rem) */
+    border-bottom: 1px solid #333;
+    text-align: left;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+
+  .header__nav--open a:hover {
+    color: var(--cyan);
+    padding-left: 0.5rem; /* Уменьшили сдвиг при наведении */
+  }
+
+  .header__nav-footer {
+    display: block;
+    margin-top: auto; /* Прижимает к низу */
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: left;
+    padding-bottom: 1rem;
+  }
+}
+
+/* ================= КНОПКА "НАВЕРХ" ================= */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 101, 173, 0.4);
+}
+
+.scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background: #d96a9a;
+  transform: translateY(-3px);
+}
+
+.scroll-top:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+body:has(.header__nav--open) .scroll-top {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

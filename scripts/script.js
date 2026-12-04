@@ -1,88 +1,43 @@
 'use strict';
 
-// ===== Шапка =====
+// ===== Шапка (Бургер-меню) =====
 (() => {
   const header = document.querySelector('.header');
   const nav = document.querySelector('#nav');
   const toggle = document.querySelector('.header__toggle');
   if (!header || !nav || !toggle) return;
 
+  toggle.removeAttribute('hidden');
+
   function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('header__nav--open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   }
+
   header.classList.add('header--enhanced');
-  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    setMenu(!isOpen);
+  });
+
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a') || event.target === nav || event.target.classList.contains('header__nav--open')) {
+      setMenu(false);
+    }
+  });
+
   header.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { setMenu(false); if (toggle.offsetWidth) toggle.focus(); }
+    if (event.key === 'Escape') { 
+      setMenu(false); 
+      if (toggle.offsetWidth) toggle.focus(); 
+    }
   });
-  const mq = matchMedia('(width < 768px)');
+
+  const mq = matchMedia('(max-width: 1024px)');
   if (mq.addEventListener) mq.addEventListener('change', () => setMenu(false));
-})();
-
-// ===== Галерея =====
-(() => {
-  const gallery = document.querySelector('#photos');
-  const dialog = document.querySelector('.lightbox');
-  if (!gallery || !dialog) {
-    console.warn('[gallery] не найден #photos или .lightbox');
-    return;
-  }
-
-  const photos = [...gallery.querySelectorAll('.gallery__photo')];
-  let current = 0;
-
-  function showPhoto(index) {
-    if (!photos.length) return;
-    current = (index + photos.length) % photos.length;
-    const link = photos[current];
-    const img = link.querySelector('img');
-    const image = dialog.querySelector('.lightbox__image');
-    if (image) {
-      image.src = link.href;
-      image.alt = img ? img.alt : '';
-    }
-    const caption = dialog.querySelector('.lightbox__caption') || dialog.querySelector('figcaption');
-    if (caption) caption.textContent = (current + 1) + ' / ' + photos.length;
-  }
-
-  // Делегирование — ловит клик на любом потомке .gallery__photo
-  gallery.addEventListener('click', event => {
-    const link = event.target.closest('.gallery__photo');
-    if (!link) return;
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const idx = photos.indexOf(link);
-    if (idx === -1) return;
-    showPhoto(idx);
-    try {
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-    } catch (e) {
-      console.error('[gallery] showModal failed:', e);
-    }
-  });
-
-  const closeBtn = dialog.querySelector('.lightbox__close');
-  const prevBtn = dialog.querySelector('.lightbox__prev');
-  const nextBtn = dialog.querySelector('.lightbox__next');
-
-  if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
-  if (prevBtn) prevBtn.addEventListener('click', () => showPhoto(current - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => showPhoto(current + 1));
-
-  dialog.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(current - 1); }
-    if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(current + 1); }
-  });
-
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right ||
-        event.clientY < r.top || event.clientY > r.bottom) dialog.close();
-  });
 })();
 
 // ===== Форма =====
@@ -143,5 +98,23 @@
     } finally {
       if (submit) submit.disabled = false;
     }
+  });
+})();
+
+// ===== Кнопка "Наверх" =====
+(() => {
+  const btn = document.getElementById('scrollTop');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      btn.classList.add('is-visible');
+    } else {
+      btn.classList.remove('is-visible');
+    }
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();

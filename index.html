@@ -7,7 +7,7 @@
 <title>Lil Yachty — фан-страница</title>
 <link rel="stylesheet" href="styles/style.css">
 <link rel="stylesheet" href="styles/responsive.css">
-<!-- Убрали script.js, так как лайтбокс больше не нужен. Остальные скрипты на месте -->
+<script defer src="scripts/script.js"></script>
 <script defer src="scripts/player.js"></script>
 <script defer src="scripts/lab.js"></script>
 <script defer src="scripts/cursor.js"></script>
@@ -26,13 +26,16 @@
 <header class="header">
   <div class="wrap header__inner">
     <a class="header__brand" href="#top">Lil Yachty</a>
-    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="nav" hidden>☰ Меню</button>
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="nav">☰ Меню</button>
+    
     <nav class="header__nav" id="nav" aria-label="Разделы сайта">
+      <span class="header__nav-label">РАЗДЕЛЫ САЙТА</span>
       <a href="#bio">Биография</a>
       <a href="#music">Музыка</a>
       <a href="#lab">Lil Boat Lab</a>
       <a href="#gallery">Галерея</a>
       <a href="#contact">Контакты</a>
+      <span class="header__nav-footer">МУЗЫКА. ИСТОРИЯ. СВОЙ МИР.</span>
     </nav>
   </div>
 </header>
@@ -253,7 +256,6 @@
   <div class="section wrap">
     <p class="eyebrow">03 / Сквозь объектив</p>
     <h2>Громче всяких слов.</h2>
-    <!-- Теперь просто сетка с картинками, без ссылок и лайтбокса -->
     <div class="gallery__grid" id="photos" aria-label="Фотографии Lil Yachty">
       <div class="gallery__photo"><img src="assets/fig-8.jpg" alt="Lil Yachty поёт в микрофон" loading="lazy"></div>
       <div class="gallery__photo"><img src="assets/fig-5.png" alt="Lil Yachty с красными волосами" loading="lazy"></div>
@@ -305,6 +307,10 @@
     <a href="#top">Наверх ↑</a>
   </div>
 </footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Наверх">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 </body>
 </html>
