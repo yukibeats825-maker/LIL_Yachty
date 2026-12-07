@@ -6,7 +6,8 @@
 <meta name="description" content="Неофициальная фан-страница Lil Yachty: биография, релизы и фотографии.">
 <title>Lil Yachty — фан-страница</title>
 
-<div class="g-recaptcha" data-sitekey="6Lfpd0EuAAAAAO0mJCWgkG5zerbggSdk5agdrRNJ"></div>
+<!-- Скрипт Google reCAPTCHA (подключается один раз в head) -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 <link rel="icon" type="image/png" href="assets/Lilyachtylogo.png"> 
 
@@ -155,7 +156,7 @@
     <article class="record">
       <img src="assets/fig-3.jpg" alt="Обложка Let’s Start Here." loading="lazy">
       <div class="record__meta"><span>Let’s Start Here.</span></div>
-      <div class="record__caption"><small>Релиз • 2023</small><h3>Let’s Start Here.</h3><p>2023</p></div>
+      <div class="record__caption"><small>Релиз · 2023</small><h3>Let’s Start Here.</h3><p>2023</p></div>
       <div class="player" data-src="assets/audio/black-seminole.mp3">
         <button class="player__toggle" type="button" aria-label="Воспроизвести"><span class="player__icon" aria-hidden="true"></span></button>
         <div class="player__body">
@@ -258,7 +259,6 @@
     <p class="eyebrow">03 / Сквозь объектив</p>
     <h2>Громче всяких слов.</h2>
     
-    <!-- Обертка для позиционирования стрелок -->
     <div class="gallery-wrapper">
       <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" aria-label="Назад">←</button>
       
@@ -307,12 +307,15 @@
     <p>Любимый трек? Воспоминание? Немного любви к Lil Yachty? Оставь пару строк.</p>
     <p>Форма предназначена для связи с автором фан-страницы, а не с артистом.</p>
   </div>
-<form class="form" action="https://formspree.io/f/mzegpjod" method="POST" novalidate>
+  <form class="form" action="https://formspree.io/f/mzegpjod" method="POST" novalidate>
     <label>Имя<input name="name" autocomplete="name" required maxlength="80" placeholder="Введите текст" aria-describedby="name-help"><small id="name-help">Обязательное поле</small></label>
     <label>Почта<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Введите почту" aria-describedby="email-help"><small id="email-help">Обязательное поле</small></label>
     <label class="form__wide">Сообщение<textarea name="message" required maxlength="2000" rows="5" placeholder="Ваше сообщение" aria-describedby="message-help"></textarea><small id="message-help">Обязательное поле</small></label>
+    
+    <!-- Капча Google reCAPTCHA (внутри формы, перед кнопкой) -->
+    <div class="g-recaptcha" data-sitekey="6Lfpd0EuAAAAAO0mJCWgkG5zerbggSdk5agdrRNJ" style="grid-column: 1 / -1; margin-bottom: 1rem;"></div>
+    
     <p class="form__wide" id="form-status" role="status">Отправка станет доступна после настройки Formspree.</p>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <button class="button" type="submit">Отправить　↗</button>
   </form>
 </section>
