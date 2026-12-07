@@ -15,7 +15,6 @@
 </head>
 <body id="top">
 
-<!-- Основной курсор -->
 <div class="cursor" aria-hidden="true">
   <div class="cursor__ring"></div>
   <div class="cursor__dot"></div>
@@ -94,7 +93,6 @@
   </div>
 
   <div class="records">
-    <!-- Lil Boat -->
     <article class="record">
       <img src="assets/fig-7.jpg" alt="Обложка Lil Boat" loading="lazy">
       <div class="record__meta"><span>Lil Boat</span></div>
@@ -113,7 +111,6 @@
       </div>
     </article>
 
-    <!-- Teenage Emotions -->
     <article class="record">
       <img src="assets/fig-4.png" alt="Обложка Teenage Emotions" loading="lazy">
       <div class="record__meta"><span>Teenage Emotions</span></div>
@@ -132,7 +129,6 @@
       </div>
     </article>
 
-    <!-- Lil Boat 2 -->
     <article class="record">
       <img src="assets/fig-2.png" alt="Обложка Lil Boat 2" loading="lazy">
       <div class="record__meta"><span>Lil Boat 2</span></div>
@@ -151,7 +147,6 @@
       </div>
     </article>
 
-    <!-- Let’s Start Here. -->
     <article class="record">
       <img src="assets/fig-3.jpg" alt="Обложка Let’s Start Here." loading="lazy">
       <div class="record__meta"><span>Let’s Start Here.</span></div>
@@ -253,15 +248,36 @@
       <div class="facts__banner"><strong>Lil Yachty</strong><span>◆ Меняем звук. Сохраняем энергию.</span></div>
     </div>
   </div>
+  
   <div class="section wrap">
     <p class="eyebrow">03 / Сквозь объектив</p>
     <h2>Громче всяких слов.</h2>
-    <div class="gallery__grid" id="photos" aria-label="Фотографии Lil Yachty">
-      <div class="gallery__photo"><img src="assets/fig-8.jpg" alt="Lil Yachty поёт в микрофон" loading="lazy"></div>
-      <div class="gallery__photo"><img src="assets/fig-5.png" alt="Lil Yachty с красными волосами" loading="lazy"></div>
-      <div class="gallery__photo"><img src="assets/fig-1.jpg" alt="Lil Yachty в полосатой футболке" loading="lazy"></div>
-      <div class="gallery__photo"><img src="assets/fig-6.jpg" alt="Lil Yachty на сцене в красном свете" loading="lazy"></div>
+    
+    <!-- Обертка для позиционирования стрелок -->
+    <div class="gallery-wrapper">
+      <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" aria-label="Назад">←</button>
+      
+      <div class="gallery__grid" id="photos" aria-label="Фотографии Lil Yachty">
+        <button class="gallery__photo" type="button" data-index="0"><img src="assets/fig-8.jpg" alt="Lil Yachty поёт в микрофон" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="1"><img src="assets/fig-5.png" alt="Lil Yachty с красными волосами" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="2"><img src="assets/fig-1.jpg" alt="Lil Yachty в полосатой футболке" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="3"><img src="assets/fig-6.jpg" alt="Lil Yachty на сцене в красном свете" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="4"><img src="assets/fig-11.jpg" alt="Lil Yachty 11" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="5"><img src="assets/fig-12.jpg" alt="Lil Yachty 12" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="6"><img src="assets/fig-13.jpg" alt="Lil Yachty 13" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="7"><img src="assets/fig-14.jpg" alt="Lil Yachty 14" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="8"><img src="assets/fig-15.jpg" alt="Lil Yachty 15" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="9"><img src="assets/fig-16.jpg" alt="Lil Yachty 16" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="10"><img src="assets/fig-17.jpg" alt="Lil Yachty 17" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="11"><img src="assets/fig-18.jpg" alt="Lil Yachty 18" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="12"><img src="assets/fig-19.jpg" alt="Lil Yachty 19" loading="lazy"></button>
+        <button class="gallery__photo" type="button" data-index="13"><img src="assets/fig-20.jpg" alt="Lil Yachty 20" loading="lazy"></button>
+      </div>
+      
+      <button class="gallery-arrow gallery-arrow--next" id="galleryNext" aria-label="Вперёд">→</button>
     </div>
+    
+    <div class="gallery__dots" id="galleryDots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -286,7 +302,7 @@
     <p>Любимый трек? Воспоминание? Немного любви к Lil Yachty? Оставь пару строк.</p>
     <p>Форма предназначена для связи с автором фан-страницы, а не с артистом.</p>
   </div>
-  <form class="form" action="https://formspree.io/f/mzegpjod" method="POST" novalidate>
+  <form class="form" action="https://formspree.io/f/xxxxxxxx" method="POST" novalidate>
     <label>Имя<input name="name" autocomplete="name" required maxlength="80" placeholder="Введите текст" aria-describedby="name-help"><small id="name-help">Обязательное поле</small></label>
     <label>Почта<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Введите почту" aria-describedby="email-help"><small id="email-help">Обязательное поле</small></label>
     <label class="form__wide">Сообщение<textarea name="message" required maxlength="2000" rows="5" placeholder="Ваше сообщение" aria-describedby="message-help"></textarea><small id="message-help">Обязательное поле</small></label>
@@ -311,6 +327,19 @@
 <button class="scroll-top" id="scrollTop" aria-label="Наверх">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
+
+<div class="gallery-modal" id="galleryModal" aria-hidden="true">
+  <div class="gallery-modal__backdrop"></div>
+  <div class="gallery-modal__content">
+    <button class="gallery-modal__close" aria-label="Закрыть">×</button>
+    <button class="gallery-modal__prev" aria-label="Предыдущее фото">←</button>
+    <div class="gallery-modal__image-wrapper">
+      <img class="gallery-modal__image" src="" alt="">
+    </div>
+    <button class="gallery-modal__next" aria-label="Следующее фото">→</button>
+    <div class="gallery-modal__counter">1 / 14</div>
+  </div>
+</div>
 
 </body>
 </html>

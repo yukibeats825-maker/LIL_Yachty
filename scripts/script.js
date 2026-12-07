@@ -29,6 +29,29 @@
     }
   });
 
+  // Плавный скролл для якорных ссылок
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      if (targetId === '#top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const target = document.querySelector(targetId);
+      if (target) {
+        if (targetId === '#gallery') {
+          const photosContainer = document.getElementById('photos');
+          if (photosContainer) {
+            photosContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
   header.addEventListener('keydown', event => {
     if (event.key === 'Escape') { 
       setMenu(false); 
@@ -116,5 +139,118 @@
 
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+
+// ===== Галерея =====
+(() => {
+  const grid = document.getElementById('photos');
+  const dotsWrap = document.getElementById('galleryDots');
+  const modal = document.getElementById('galleryModal');
+  const prevArrow = document.getElementById('galleryPrev');
+  const nextArrow = document.getElementById('galleryNext');
+  
+  if (!grid || !modal) return;
+
+  const photos = [...grid.querySelectorAll('.gallery__photo')];
+  if (!photos.length) return;
+
+  const isMobile = () => matchMedia('(max-width: 767px)').matches;
+
+  // ---------- СТРЕЛКИ ЛЕНТЫ (ДЕСКТОП) ----------
+  if (prevArrow && nextArrow) {
+    prevArrow.addEventListener('click', () => {
+      grid.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+    nextArrow.addEventListener('click', () => {
+      grid.scrollBy({ left: 300, behavior: 'smooth' });
+    });
+  }
+
+  // ---------- ТОЧКИ-ИНДИКАТОРЫ (МОБИЛЬНЫЕ) ----------
+  if (dotsWrap) {
+    photos.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Фото ${i + 1}`);
+      if (i === 0) dot.classList.add('is-active');
+      dot.addEventListener('click', () => {
+        photos[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+      dotsWrap.appendChild(dot);
+    });
+
+    const dots = [...dotsWrap.querySelectorAll('button')];
+
+    grid.addEventListener('scroll', () => {
+      if (!isMobile()) return;
+      const gridCenter = grid.scrollLeft + grid.clientWidth / 2;
+      let closest = 0;
+      let minDist = Infinity;
+      photos.forEach((photo, i) => {
+        const photoCenter = photo.offsetLeft + photo.offsetWidth / 2;
+        const dist = Math.abs(photoCenter - gridCenter);
+        if (dist < minDist) { minDist = dist; closest = i; }
+      });
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === closest));
+    }, { passive: true });
+  }
+
+  // ---------- МОДАЛКА (ДЕСКТОП) ----------
+  const backdrop = modal.querySelector('.gallery-modal__backdrop');
+  const img = modal.querySelector('.gallery-modal__image');
+  const counter = modal.querySelector('.gallery-modal__counter');
+  const btnClose = modal.querySelector('.gallery-modal__close');
+  const btnPrev = modal.querySelector('.gallery-modal__prev');
+  const btnNext = modal.querySelector('.gallery-modal__next');
+
+  let currentIndex = 0;
+
+  function openModal(index) {
+    currentIndex = index;
+    updateModal();
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function updateModal() {
+    const source = photos[currentIndex].querySelector('img');
+    img.src = source.src;
+    img.alt = source.alt;
+    counter.textContent = `${currentIndex + 1} / ${photos.length}`;
+  }
+
+  function nextPhoto() {
+    currentIndex = (currentIndex + 1) % photos.length;
+    updateModal();
+  }
+
+  function prevPhoto() {
+    currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+    updateModal();
+  }
+
+  photos.forEach((btn, index) => {
+    btn.addEventListener('click', () => {
+      if (isMobile()) return;
+      openModal(index);
+    });
+  });
+
+  btnClose.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+  btnNext.addEventListener('click', nextPhoto);
+  btnPrev.addEventListener('click', prevPhoto);
+
+  document.addEventListener('keydown', (e) => {
+    if (modal.getAttribute('aria-hidden') === 'true') return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') nextPhoto();
+    if (e.key === 'ArrowLeft') prevPhoto();
   });
 })();

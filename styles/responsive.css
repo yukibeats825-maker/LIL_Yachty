@@ -181,10 +181,9 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: stretch;
-    /* Уменьшили верхний отступ, чтобы освободить место */
     padding: 5rem 1.5rem 2rem; 
     z-index: 10000;
-    overflow-y: auto; /* Разрешаем скролл, если экран очень маленький */
+    overflow-y: auto;
   }
   
   .header__nav--open::before {
@@ -193,7 +192,7 @@
     top: 1.5rem;
     right: 1.5rem;
     color: var(--cyan);
-    font-size: 0.9rem; /* Чуть меньше шрифт кнопки */
+    font-size: 0.9rem;
     font-weight: 700;
     border: 2px solid var(--cyan);
     padding: 0.4rem 0.8rem;
@@ -208,17 +207,17 @@
     color: #888;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    margin-bottom: 1rem; /* Уменьшили отступ */
+    margin-bottom: 1rem;
     text-align: left;
   }
 
   .header__nav--open a {
-    font-size: 1.1rem; /* Уменьшили шрифт ссылок (было 1.5rem) */
+    font-size: 1.1rem;
     font-weight: 800;
     color: #fff;
     text-decoration: none;
     text-transform: uppercase;
-    padding: 1rem 0; /* Уменьшили внутренний отступ (было 1.5rem) */
+    padding: 1rem 0;
     border-bottom: 1px solid #333;
     text-align: left;
     transition: color 0.2s ease, padding-left 0.2s ease;
@@ -226,12 +225,12 @@
 
   .header__nav--open a:hover {
     color: var(--cyan);
-    padding-left: 0.5rem; /* Уменьшили сдвиг при наведении */
+    padding-left: 0.5rem;
   }
 
   .header__nav-footer {
     display: block;
-    margin-top: auto; /* Прижимает к низу */
+    margin-top: auto;
     font-size: 0.75rem;
     color: #888;
     text-transform: uppercase;
@@ -283,4 +282,74 @@ body:has(.header__nav--open) .scroll-top {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+}
+
+/* ================= ГАЛЕРЕЯ НА МОБИЛЬНЫХ — СВАЙП-СЛАЙДЕР ================= */
+@media (max-width: 767px) {
+  .gallery__grid {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem !important;
+    padding: 0.5rem 0 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .gallery__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery__photo {
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+    width: 85%;
+    max-width: 85%;
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: grab;
+  }
+
+  .gallery__photo:active {
+    cursor: grabbing;
+  }
+
+  .gallery__photo img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    display: block;
+  }
+
+  .gallery__dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .gallery__dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: #555;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .gallery__dots button.is-active {
+    background: var(--pink);
+    transform: scale(1.3);
+  }
+
+  .gallery-modal {
+    display: none !important;
+  }
 }
