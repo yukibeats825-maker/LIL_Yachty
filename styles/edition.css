@@ -128,3 +128,6 @@ html { scroll-behavior: smooth; }
 .gallery-modal__prev { left: -3rem; }
 .gallery-modal__next { right: -3rem; }
 .gallery-modal__counter { position: absolute; bottom: -2.5rem; left: 50%; transform: translateX(-50%); color: #fff; font-size: 1rem; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+
+/* СКРЫВАЕМ СИСТЕМНЫЙ КУРСОР НАД КАПЧЕЙ */
+.g-recaptcha, .g-recaptcha * { cursor: none !important; }
